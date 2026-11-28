@@ -241,15 +241,16 @@ footer a{color:var(--dim)}footer a:hover{color:var(--acc)}
 @media(max-width:940px){.livegrid,.over{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   .hero-grid{grid-template-columns:1fr}.term{display:none}}
 @media(max-width:640px){
+  :root{--hh:134px}
   nav{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
   nav .links{margin-left:0;width:100%;order:3;justify-content:flex-start;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav .links::-webkit-scrollbar{display:none}
   nav .links a{font-size:12.5px;padding:9px 7px;white-space:nowrap;flex:0 0 auto}
   #bgmBtn{margin-left:auto;order:2;padding:7px 12px}
-  .hero{min-height:auto;padding:104px 0 44px}
+  .hero{min-height:auto;padding:calc(var(--hh) + 26px) 0 44px}
   .hero .scrollhint{display:none}
   .grid{grid-template-columns:1fr}
-  html{scroll-padding-top:112px}
+  html{scroll-padding-top:134px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.15s!important}

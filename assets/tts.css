@@ -116,6 +116,6 @@ button.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none}
 @media (max-width:640px){
   .tgrid{grid-template-columns:1fr}
   .tnext{grid-column:span 1}
-  .thero{padding-top:78px}
+  .thero{padding-top:calc(var(--hh) + 8px)}
   .waveband{height:52px}
 }
