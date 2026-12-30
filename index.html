@@ -2,11 +2,11 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robas Lab: demo’s, sites en films, lokaal gebouwd</title>
-<meta name="description" content="Webapps, games, films en muziek van Robert Dingenouts, gemaakt en gedraaid op een eigen computer. Metingen erbij.">
-<meta property="og:title" content="Robas Lab: demo’s, sites en films, lokaal gebouwd">
-<meta property="og:description" content="Demo's, sites en films van Robert Dingenouts, gebouwd en gedraaid op een eigen computer. Metingen erbij.">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Robas Lab: jij praat, de computer antwoordt, lokaal</title>
+<meta name="description" content="Eén grote live techdemo op een eigen RTX 5090. Praat of typ en hoor het terug: spraakherkenning en Nederlandse stem in je browser, zonder server.">
+<meta property="og:title" content="Robas Lab: jij praat, de computer antwoordt">
+<meta property="og:description" content="Stem in, stem uit, alles in je browser op één eigen machine. Geen cloud.">
 <meta property="og:image" content="https://robaslab.nl/media/og-image.jpg">
 <meta property="og:url" content="https://robaslab.nl/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e4342e'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23d9a441' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/loop.css">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -24,438 +25,104 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#showcase">Naar inhoud</a>
+<a class="skip" href="#demo">Naar de demo</a>
 <div id="bar"></div>
 
 <header><div class="wrap"><nav>
   <span class="brand">ROB<b>AS</b> LAB<span class="dot"></span></span>
   <span class="links">
-    <a href="#showcase">Showcase</a><a href="#live">Live</a><a href="#release">Nieuw</a><a href="#vergelijk">Vergelijk</a><a href="#modelpark">Modelpark</a><a href="/tts/">TTS</a><a href="#over">Over</a><a href="#contact">Contact</a>
+    <a href="#demo">Demo</a><a href="#werken">Werken</a><a href="/tts/">Stem</a><a href="/muziek/">Muziek</a><a href="#contact">Mail</a>
   </span>
   <button id="bgmBtn" aria-label="Achtergrondmuziek aan/uit" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="t">Geluid</span></button>
 </nav></div></header>
 
 <canvas id="net"></canvas>
-
 <audio id="bgm" src="media/site-bgm.m4a" loop preload="none"></audio>
 <audio id="pre1" src="previews/preview-groove.m4a" preload="none"></audio>
 <audio id="pre2" src="previews/preview-finale.m4a" preload="none"></audio>
 
-<!-- ══ HERO ══ -->
-<section class="hero wrap">
- <div class="hero-grid">
-  <div class="hero-main">
-  <span class="kicker rv">Robas Lab · eigen projecten <span class="dot"></span></span>
-  <h1 class="rv" data-d="1">Demo’s, sites en films. <em>Alles draait lokaal.</em></h1>
-  <p class="lead rv" data-d="2">Kleine webapps, games, films en muziek, die ik in mijn vrije tijd op mijn eigen computer maak. Bij elke demo leg ik uit hoe ik het heb opgezet, alsof je het zelf zou bouwen. Metingen erbij.</p>
-  <div class="cta rv" data-d="3">
-    <button class="btn gold" id="soundCTA">Bekijk met geluid ▶</button>
-    <a class="btn ghost" href="#showcase">Showcase bekijken</a>
+<!-- ══ DE DEMO: EÉN SCHERM, METEEN AAN ══ -->
+<section id="demo" class="demo wrap">
+  <div class="dhead">
+    <span class="kicker rv">Lokaal · 1× RTX 5090 · geen cloud<span class="dot"></span></span>
+    <h1 class="rv" data-d="1">Jij praat.<em> De computer antwoordt.</em></h1>
+    <p class="lead rv" data-d="2">Microfoon in, stem uit. Beide modellen draaien in je eigen browser. Geen server, geen account, geen wachtrij. Klik en het werkt nu.</p>
   </div>
-  <div class="badges rv" data-d="4">
-    <span class="badge">Model <b>Qwen3.8-Flash-Next 125B</b></span>
-    <span class="badge">Engine <b>Strata + DFlash2</b></span>
-    <span class="badge">HW <b>1× RTX 5090 32GB</b></span>
-    <span class="badge">Context <b>262K · KV Q8</b></span>
-  </div>
-  </div>
-  <div class="term rv" data-d="4" aria-hidden="true">
-    <div class="tbar"><i style="background:#f66"></i><i style="background:#fb5"></i><i style="background:#7bd88f"></i><span>robas@kiebel:~/lab</span></div>
-    <pre id="tlog"></pre>
-  </div>
- </div>
-  <p class="footnote rv" data-d="4">Alles wat hier draait, vind je verderop in het modelpark, met configuratie, meetdata en repo. De cijfers in de terminal zijn gemeten, niet geschat.</p>
-  <div class="scrollhint">scroll</div>
-</section>
 
-<!-- ══ MARQUEE ══ -->
-<div class="marquee"><div class="track">
-  <span><b>Qwen3.8-Flash-Next 125B</b><i>·</i><b>Qwen-Image 2.1</b><i>·</i><b>Inkling-2-Mini</b><i>·</i><b>MOSS-Image turbo</b><i>·</i><b>MiniMax H3 video</b><i>·</i><b>Wan 2.2</b><i>·</i><b>VibeVoice TTS</b><i>·</i><b>IndexTTS kloonstem</b><i>·</i><b>faster-whisper NL</b><i>·</i><b>YuE2 nummers</b><i>·</i><b>ACE Music Flash</b><i>·</i><b>Strata + DFlash2</b><i>·</i></span>
-  <span aria-hidden="true"><b>Qwen3.8-Flash-Next 125B</b><i>·</i><b>Qwen-Image 2.1</b><i>·</i><b>Inkling-2-Mini</b><i>·</i><b>MOSS-Image turbo</b><i>·</i><b>MiniMax H3 video</b><i>·</i><b>Wan 2.2</b><i>·</i><b>VibeVoice TTS</b><i>·</i><b>IndexTTS kloonstem</b><i>·</i><b>faster-whisper NL</b><i>·</i><b>YuE2 nummers</b><i>·</i><b>ACE Music Flash</b><i>·</i><b>Strata + DFlash2</b><i>·</i></span>
-</div></div>
+  <div class="cockpit rv" data-d="3">
+    <div class="reactor">
+      <div class="orb" id="orb" aria-hidden="true"><span id="state">KLAAR</span></div>
+      <div class="eqbars" id="eq" aria-hidden="true"></div>
+      <div class="rlabel"><span>IN</span><span>UIT</span></div>
+      <div class="term"><div class="tbar"><i style="background:#f66"></i><i style="background:#fb5"></i><i style="background:#7bd88f"></i><span>robas@kiebel:~/lab</span></div><pre id="tlog" aria-hidden="true"></pre></div>
+    </div>
 
-<!-- ══ SHOWCASE ══ -->
-<section id="showcase" class="wrap">
-  <div class="sec-head">
-    <h2 class="rv">Showcase</h2>
-    <p class="rv" data-d="1">Klik op een kaart voor de film, demo of code. Alles is op mijn computer gebouwd, en de cijfers eronder zijn gemeten, niet geschat.</p>
-    <div class="chips rv" data-d="2">
-      <button class="chip on" data-filter="all" aria-pressed="true">Alles</button>
-      <button class="chip" data-filter="agent" aria-pressed="false">AI-agents</button>
-      <button class="chip" data-filter="engine" aria-pressed="false">Inference</button>
-      <button class="chip" data-filter="web" aria-pressed="false">Web & apps</button>
-      <button class="chip" data-filter="beeld" aria-pressed="false">Beeld</button>
-      <button class="chip" data-filter="muziek" aria-pressed="false">Muziek</button>
+    <div class="console">
+      <div class="exrow">
+        <span class="exlbl">Zeg of typ iets</span>
+        <span class="exchips">
+          <a href="#text" data-example="Zorg dat je op tijd instapt en vergeet je spullen niet mee te nemen.">Zin</a>
+          <a href="#text" data-example="Op dinsdag 27 november begint de training om half twaalf en duurt ongeveer vijfenzestig minuten.">Getallen</a>
+          <a href="#text" data-example="Morgen fietsen we langs de rivier naar de markt. Daar kopen we wat vers fruit en drinken we een kopje koffie.">Vertelling</a>
+        </span>
+      </div>
+      <textarea id="text" rows="4" maxlength="5000" spellcheck="false" placeholder="Praat met de microfoon, of typ hier een zin...">De trein naar Utrecht vertrekt over vijf minuten. Zorg dat je op tijd instapt en vergeet je spullen niet mee te nemen.</textarea>
+      <div class="tctl">
+        <button id="oort-btn" class="btn gold">Dikteer</button>
+        <button id="play" class="btn ghost" disabled>Voorlezen</button>
+        <button id="stop" class="btn ghost" disabled>Stop</button>
+        <button id="save" class="btn ghost" disabled>WAV</button>
+        <label class="btn ghost" for="oort-file">Bestand</label><input id="oort-file" type="file" accept="audio/*,video/*" hidden>
+        <label class="spd">Snelheid <input id="speed" type="number" min="0.25" max="4" step="0.05" value="1"></label>
+        <span id="loading" class="tload" role="status">Spraakmodel laden <span id="spinner" aria-hidden="true">/</span></span>
+      </div>
+      <p id="error" class="terr" role="alert" hidden></p>
+      <div id="oort-live" class="oort-live" role="status" aria-live="polite" hidden></div>
+      <details class="phones"><summary>Klankstroom van het model</summary><pre id="phones"></pre></details>
+      <p class="cline">Eerst horen, dan pas spreken: het oort (39,5 MB) komt pas op als je op Dikteer of Bestand drukt. De stem (35,2 MB) laadt nu al. Beide blijven lokaal.</p>
     </div>
   </div>
 
-  <div class="grid">
-    <article class="card rv" data-tags="agent beeld">
-      <div class="media" data-open="media/film-beehive.mp4" data-label="Beehive: lokaal gebouwde bijenkolonie-agent (film, 1:44)">
-        <img src="media/poster-beehive.jpg" alt="Beehive simulatie poster" loading="lazy">
-        <div class="play"><i>▶</i></div><span class="dur">1:44</span>
-      </div>
-      <div class="body"><span class="tag">AI-agent · 3D-simulatie</span>
-        <h3>Beehive, de bijenkolonie</h3>
-        <p>Die bekende GPT-5.2-opdracht, hier lokaal opgezet: honingraat, waggle-dances, nectar-trails. Het model loste zijn eigen problemen op. Gemeten: 23,8 min, 8,77M tokens (99% cache).</p>
-        <div class="row"><a class="mini solid" href="apps/beehive.html" target="_blank" rel="noopener">Live demo →</a>
-          <button class="mini" data-open="media/beehive-compare.mp4" data-label="Zij (GPT-5.2) vs de onzen: zelfde prompt, 60 seconden">Vergelijkingsfilm</button></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="1" data-tags="agent beeld">
-      <div class="media" data-open="media/film-spheres.mp4" data-label="Metalen bollen boven de straat: bolvormige reflecties (film, 0:53)">
-        <img src="media/poster-spheres.jpg" alt="Metalen bollen met straatreflecties" loading="lazy">
-        <div class="play"><i>▶</i></div><span class="dur">0:53</span>
-      </div>
-      <div class="body"><span class="tag">AI-agent · WebGL2/GLSL</span>
-        <h3>Metalen bollen boven de straat</h3>
-        <p>Twee geslepen metalen bollen boven een Londense straat, met bolvormige reflecties, 15 sliders en 6 presets. WebGL2 vanaf het begin. Eén model, twee pogingen: zonder agent faalde het, met eigen controle geslaagd in 16,4 min.</p>
-        <div class="row"><button class="mini solid" data-open="media/film-spheres.mp4" data-label="Metalen bollen boven de straat (film)">Bekijk de film ▶</button></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-tags="agent web">
-      <div class="media" data-open="https://www.youtube-nocookie.com/embed/NDL1NnzTWKs" data-type="yt" data-label="100 HTML-pagina's, zelf gebouwd door mijn lokale AI (YouTube, 2:44)">
-        <img src="media/poster-100html.png" alt="Galerij van 100 HTML-pagina's" loading="lazy">
-        <div class="play"><i>▶</i></div><span class="dur">2:44</span>
-      </div>
-      <div class="body"><span class="tag">100 builds · 1,18 uur</span>
-        <h3>100 HTML-pagina's, in één run</h3>
-        <p>Van flow fields tot flipperkast: honderd zelfstandige paginaatjes, door het model gebouwd en live opgenomen, met eigen muziek. Openbaar te bekijken.</p>
-        <div class="row"><a class="mini solid" href="https://robertdingenouts.github.io/Qwen3.8-Flash-Next-100-HTML-Files/" target="_blank" rel="noopener">Live galerij</a>
-          <a class="mini" href="https://github.com/RobertDingenouts/Qwen3.8-Flash-Next-100-HTML-Files" target="_blank" rel="noopener">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-tags="web">
-      <div class="media" data-open="https://aisurprise.nl/apps/teunies-flappy-boot/index.html" data-type="demo" data-label="Teunies Flappy Boot: speelbaar in je browser">
-        <img src="media/poster-teunies.jpg" alt="Teunies Flappy Boot" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Game · web</span>
-        <h3>Teunies Flappy Boot</h3>
-        <p>Flappy Bird, maar de vogel is Teuns boot en de buizen zijn strandpalen met seinlicht, met hoorbare procedurele buitenboordmotor. Gebouwd voor een negende verjaardag, live in de browser.</p>
-        <div class="row"><a class="mini solid" href="https://aisurprise.nl/apps/teunies-flappy-boot/index.html" target="_blank" rel="noopener">Speel 'm →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="1" data-tags="web">
-      <div class="media" data-open="https://aisurprise.nl/playground/zonnestelsel" data-type="demo" data-label="Interactief zonnestelsel: draaiend 3D-model in je browser">
-        <img src="media/poster-zonnestelsel.jpg" alt="Interactief zonnestelsel" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Web · educatie</span>
-        <h3>Interactief zonnestelsel</h3>
-        <p>Planeten in echte verhoudingen en snelheden, draaiend en sleepbaar in je browser. Alles zichtbaar, niets alleen op papier.</p>
-        <div class="row"><a class="mini solid" href="https://aisurprise.nl/playground/zonnestelsel" target="_blank" rel="noopener">Verken →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="1" data-tags="engine">
-      <div class="body"><span class="tag red">Inference-engine</span>
-        <h3>Strata + DFlash2, de motor</h3>
-        <p>Hoe ik een 125B-model op gewone PC-hardware aan het draaien kreeg: speculative decoding en Q8 KV-cache op de volledige context. Alles gemeten, niets geschat. Meettabel en repo staan eronder.</p>
-        <div class="row" style="gap:16px;margin:6px 0 2px">
-          <span class="badge"><b>261</b> t/s decode</span><span class="badge"><b>262K</b> context</span><span class="badge"><b>32 GB</b> VRAM, één kaart</span>
-        </div>
-        <div class="row"><a class="mini solid" href="https://github.com/RobertDingenouts/qwen38-flashnext-strata-rtx5090" target="_blank" rel="noopener">Meetdata & repo →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-tags="web">
-      <div class="media" data-open="/tts/" data-type="demo" data-label="Mini-TTS: Nederlandse spraak van 22,5 MB, draaiend in je browser">
-        <img src="media/poster-tts.jpg" alt="Geluidsgolf van de mini-TTS demo" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag">Stem · mini-model</span>
-        <h3>Nederlandse mini-TTS van 22,5 MB</h3>
-        <p>Zelf getraind op het open tiny-voca-recept: 4,5 miljoen parameters, 15.985 zinnen, 20.000 stappen op de 5090. 93,8 procent van de woorden op twaalf vaste testzinnen verstaanbaar volgens Whisper. De demo rekent op je eigen apparaat: er gaat niets naar een server.</p>
-        <div class="row"><a class="mini solid" href="/tts/">Naar de demo en alle metingen →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="2" data-tags="muziek">
-      <div class="body"><span class="tag">YuE2 · ACE-Step · ACE Music</span>
-        <h3>Robas Muziek</h3>
-        <p>Alle muziek op deze site heb ik met lokaal draaiende AI zelf gemaakt, gemixt en gekozen. Twee previews, het volledige album en alle clips staan op de eigen muzieksite.</p>
-        <div class="trackrow"><button data-p="1" aria-label="Preview afspelen">▶</button><div><div class="tt">Games Groove</div><div class="ts">upbeat · 0:40 preview</div></div><div class="prog"><i></i></div></div>
-        <div class="trackrow"><button data-p="2" aria-label="Preview afspelen">▶</button><div><div class="tt">Epic Finale</div><div class="ts">cinema · 0:40 preview</div></div><div class="prog"><i></i></div></div>
-        <div class="row"><a class="mini solid" href="/muziek/">Robas Muziek: hele pagina →</a><a class="mini" href="https://www.youtube.com/@RobasMuziek" target="_blank" rel="noopener">YouTube @RobasMuziek</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-tags="beeld">
-      <div class="media" data-open="media/showreel.mp4" data-label="Robas Beeld: showreel 2026">
-        <img src="media/poster-showreel.jpg" alt="Showreel poster" loading="lazy">
-        <div class="play"><i>▶</i></div><span class="dur">reel</span>
-      </div>
-      <div class="body"><span class="tag">Beeld · AI-video</span>
-        <h3>Showreel 2026</h3>
-        <p>Intro’s, promo-reels en animaties: van storyboard tot render draait alles lokaal (Wan2GP, ffmpeg-pijplijnen). Opdracht o.a. voor Judoclub Michigami.</p>
-        <div class="row"><button class="mini solid" data-open="media/showreel.mp4" data-label="Robas Beeld: showreel 2026">Afspelen ▶</button></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="1" data-tags="web">
-      <div class="media" data-open="https://judoclubmichigami.nl" data-type="demo" data-label="Judoclub Michigami: ledensysteem & website (live)">
-        <img src="media/poster-judoclub.jpg" alt="Judoclub Michigami platform" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Web · live productie</span>
-        <h3>Ledensysteem Judoclub Michigami</h3>
-        <p>Inschrijvingen, contributie, nieuws en toernooien: een compleet platform voor een judoclub, gebouwd, getest en al jaren echt gebruikt door vrijwilligers.</p>
-        <div class="row"><a class="mini solid" href="https://judoclubmichigami.nl" target="_blank" rel="noopener">Live site</a>
-          <a class="mini" href="https://github.com/RobertDingenouts/judoclub-michigami" target="_blank" rel="noopener">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="2" data-tags="beeld">
-      <div class="media" data-open="https://www.youtube-nocookie.com/embed/2Y2AwNtH3Qk" data-type="yt" data-label="De Zachte Weg: 33 jaar Judoclub Michigami (1882–2027)">
-        <img src="media/poster-docu.jpg" alt="De Zachte Weg: mini-documentaire Judoclub Michigami" loading="lazy">
-        <div class="play"><i>▶</i></div>
-      </div>
-      <div class="body"><span class="tag">Film · documentaires</span>
-        <h3>De Zachte Weg, 33 jaar Michigami</h3>
-        <p>De clubgeschiedenis in ruim zes minuten: van Jigoro Kano in 1882 tot de fusie met de OVJV. Beeld uit het archief, vertelling en montage op mijn rig.</p>
-        <div class="row"><a class="mini solid" href="https://judoclubmichigami.nl" target="_blank" rel="noopener">Naar de club →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="3" data-tags="web">
-      <div class="media" data-open="https://aisurprise.nl" data-type="demo" data-label="AISurprise.nl: studio-site met al de showcases en games">
-        <img src="media/poster-aisurprise.jpg" alt="AISurprise.nl" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Web · eerdere site</span>
-        <h3>AISurprise.nl</h3>
-        <p>Mijn vorige site met games, playground en demo's. Veel werk hier is daar begonnen en getest.</p>
-        <div class="row"><a class="mini solid" href="https://aisurprise.nl" target="_blank" rel="noopener">Bekijk de site →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="4" data-tags="web">
-      <div class="media" data-open="https://aisurprise.nl/apps/exameneisen-dashboard.html" data-type="demo" data-label="Exameneisen-dashboard: alle judo-eisen per band, filterbaar">
-        <img src="media/poster-exameneisen.jpg" alt="Exameneisen dashboard" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Web · data</span>
-        <h3>Exameneisen-dashboard</h3>
-        <p>Alle exameneisen per judoband, wit tot zwart: filterbaar per categorie en detailniveau. Complexe data, eindelijk leesbaar door ouders en leden.</p>
-        <div class="row"><a class="mini solid" href="https://aisurprise.nl/apps/exameneisen-dashboard.html" target="_blank" rel="noopener">Open dashboard →</a></div>
-      </div>
-    </article>
-
-    <article class="card rv" data-d="2" data-tags="web">
-      <div class="media" data-open="https://robertdingenouts.github.io/cursus-japans/" data-type="demo" data-label="Cursus Japans: interactief leerschrift (live)">
-        <img src="media/poster-japans.jpg" alt="Cursus Japans website" loading="lazy">
-        <div class="play"><i>↗</i></div>
-      </div>
-      <div class="body"><span class="tag blue">Web · educatie</span>
-        <h3>Cursus Japans</h3>
-        <p>Interactief leerschrift voor hiragana, katakana en basiszinnen, met oefeningen en uitspraak. De rode stip ook niet.</p>
-        <div class="row"><a class="mini solid" href="https://robertdingenouts.github.io/cursus-japans/" target="_blank" rel="noopener">Volg de les →</a></div>
-      </div>
-    </article>
+  <div class="cells">
+    <div class="cell"><b>177B</b><span>Qwen3.8-Flash-Next · Strata + DFlash2</span><small>261 t/s gemeten @262K KV Q8</small></div>
+    <div class="cell"><b>262K</b><span>context, standaard</span><small>KV Q8 op 1× RTX 5090 32GB</small></div>
+    <div class="cell"><b>22,5 MB</b><span>Nederlandse stem in de browser</span><small>21 tot 26× realtime, 1 thread</small></div>
+    <div class="cell"><b>11,8×</b><span>luisteren in de browser</span><small>90 s spraak in 7,66 s, 1 thread</small></div>
   </div>
 </section>
 
-<!-- ══ LIVE ══ -->
-<section id="live" class="wrap">
-  <div class="sec-head">
-    <h2 class="rv">Live, klik en gebruik het</h2>
-    <p class="rv" data-d="1">Geen screenshots, alles hier draait echt. De Beehive-demo is statisch HTML, gebouwd door het lokale model en gehost zonder server.</p>
-  </div>
-  <div class="livegrid">
-    <div class="livebox rv"><iframe src="apps/beehive.html" title="Beehive live demo" loading="lazy" allowfullscreen></iframe></div>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="card rv" data-d="1"><div class="body">
-        <span class="tag">Galerij</span><h3>100 HTML-builds, allemaal live</h3>
-        <p>Elke pagina uit de run is apart te openen: physics, shaders, spellen, kunst.</p>
-        <div class="row"><a class="btn gold" style="margin-top:6px" href="https://robertdingenouts.github.io/Qwen3.8-Flash-Next-100-HTML-Files/" target="_blank" rel="noopener">Open de galerij →</a></div>
-      </div></div>
-      <div class="card rv" data-d="2"><div class="body">
-        <span class="tag red">YouTube</span><h3>@RobasLab</h3>
-        <p>Elke projectfilm met model, quant en tokens/seconde in de beschrijving.</p>
-        <div class="row"><a class="btn ghost" style="margin-top:6px" href="https://www.youtube.com/@RobasLab" target="_blank" rel="noopener">Naar het kanaal</a></div>
-      </div></div>
-    </div>
+<!-- ══ WERKEN: DRIE POORTEN, VERDER GEEN PROZA ══ -->
+<section id="werken" class="werken wrap">
+  <div class="sec-head"><h2 class="rv">Verder te zien</h2></div>
+  <div class="tiles">
+    <a class="tile rv" href="apps/beehive.html" target="_blank" rel="noopener">
+      <span class="tag">HTML · live</span><b>Beehive</b><small>Statische demo, gebouwd door het lokale model. Geen server.</small><i>Open ↗</i>
+    </a>
+    <a class="tile rv" data-d="1" href="/muziek/">
+      <span class="tag">Audio · lokaal</span><b>Muziek</b><small>Eigen nummers, gegenereerd en gemixt op deze machine.</small><i>Luister ↗</i>
+    </a>
+    <a class="tile rv" data-d="2" data-open="media/showreel.mp4" data-type="film" data-label="Robas Beeld: showreel 2026" tabindex="0" role="button">
+      <span class="tag">Film · 5090</span><b>Beeld &amp; film</b><small>Generatief beeld en video, lokaal gedraaid.</small><i>Bekijk ↗</i>
+    </a>
   </div>
 </section>
 
-<!-- ══ NIEUW IN HET LAB ══ -->
-<section id="release" class="wrap">
-  <div class="release-kicker rv">
-    <span class="rel-dot"></span>
-    <span class="rel-tag">Nieuw in het lab</span>
-    <span class="rel-date">2026-11-20</span>
-  </div>
-  <h2 class="rel-title rv" data-d="1">Inkling-2-Mini</h2>
-  <p class="rel-lead rv" data-d="2">Een open-weights model van Thinking Machines Lab. 26,4 miljard params, waarvan 5,4 miljard elk token actief zijn.</p>
-  <div class="release-grid">
-    <div class="release-story rv">
-      <h3>Wat het is en waarom het ertoe doet</h3>
-      <p>Geen chatmodel. Gebouwd voor <b>agentic coding</b>: systemen die tools gebruiken en meerdere stappen plannen, niet alleen één vraag beantwoorden. Het model heeft 24 lagen in vier blokken van zes. Blokken 2 en 3, de middelste 12 lagen, lopen elk drie keer per token: 48 uitvoeringen van 24 opgeslagen lagen. Daarmee bereik je meer redenering per token, zonder extra gewichten. Thinking Machines Lab noemt het een <em>looped transformer</em>.</p>
-      <p>Het is geen vervanger voor de dagelijkse lokale draaier op dit park (de 177B op Strata). Het is een <b>ander gereedschap</b>, licht en lokaal, gericht op werk waar snelheid en stabiele richting voorop staan. Hier draait het als een <b>community-variant</b>, een fine-tune uit de community van satellitedown, via <b>ingine</b> (custom C++/CUDA, DSpark spec-decode). Een andere engine-familie dan de Strata-stack die de rest van het park draait.</p>
-      <h3>Wat de community vindt</h3>
-      <p>Het beeld is gemengd, en dat is eerlijk gezien ook de juiste conclusie. Op Hacker News klinkt het optimistisch, <b>"bonkers good if these benchmarks hold up in real-world scenarios"</b>, maar ook kritisch, <b>"the frontier models get better but the target for 'good enough' doesn't move"</b>, met de kanttekening dat de benchmarks mogelijk niet standhouden. Artificial Analysis plaatst het in de Intelligence Index op een plafond dat gelijkwaardig is aan Qwen3.8-27B, met circa <b>5 keer minder actieve params</b> (3,4B direct / 5,4B met loops) en ~2,8 keer minder compute. De onafhankelijke explainer op dev.to noemt die cijfers zelf <b>auteur-gerapporteerd</b>, niet onafhankelijk getest.</p>
-      <h3>Wat wij hier gemeten hebben</h3>
-      <p>De community-suite meet <b>client-side</b>, dezelfde suite als de upstream Strata-project-benchmarks, bewust 1:1 hergebruikt om het meetbaar vergelijkbaar te maken. De ruwe meting is eerlijk, maar <b>geen engine-klok</b>:</p>
-      <ul class="release-meas">
-        <li><b>408 t/s</b> chat-decode</li>
-        <li><b>754 t/s</b> agent-decode (zes turns, ~12K tokens)</li>
-        <li><b>0,03 s</b> eerste token (kort) · <b>0,18 s</b> eerste token (agent)</li>
-        <li><b>262K</b> context (FP8 KV, niet 1M; VRAM-meter)</li>
-      </ul>
-      <p>Belangrijk om te weten: deze getallen zijn <b>suite-gemeten, niet engine-gerapporteerd</b>, en ze zijn genomen met de nieuwe build en het nieuwe abliteration-file van 22 november (d8a1bc5 / 9dcfb4f). De gewichten en het model zijn onveranderd. De auteur van ingine rapporteert 490&ndash;560 t/s decode via DSpark spec-decode. Een andere meetmethodiek, en dus anders te lezen.</p>
-      <p>Op 23 november draaide ik hetzelfde model ook via de Strata-engine (inkling2-build). Solo kwam het daar op 161 t/s chat-decode: de voorspeller van de auteur werd genegeerd en de gesprekscache ontbreekt op die build, dus dat verschil is eerlijk gemeten en benoemd. Wat die build wél goed doet is opschalen: met 4, 8, 16 en 32 agenten tegelijk meet ik 276, 367, 495 en 606 tokens per seconde gezamenlijk, bij wachttijden van 1,8 tot 6,5 seconden per ronde. Solo is deze ingine-versie dus sneller; voor veel parallel lokaal agentwerk staat de Strata-variant nu met een gemeten curve in de meetrepo.</p>
-    </div>
-    <aside class="release-spec rv">
-      <h3>Specificaties</h3>
-      <dl class="spec">
-        <div><dt>Totaal</dt><dd>26,4B</dd></div>
-        <div><dt>Actief/token</dt><dd>3,4B direct · 5,4B met loops</dd></div>
-        <div><dt>Lagen</dt><dd>24 (4 blokken × 6) · 12×3</dd></div>
-        <div><dt>MoE</dt><dd>128 experts · 8 actief/token</dd></div>
-        <div><dt>Weights</dt><dd>~20 GB (19 GB op schijf)</dd></div>
-        <div><dt>Context</dt><dd>1M native · 262K hier</dd></div>
-        <div><dt>Numeriek</dt><dd>NVFP4 (4-bit) + MXFP8</dd></div>
-        <div><dt>License</dt><dd>Apache 2.0</dd></div>
-        <div><dt>Engine</dt><dd>ingine (custom CUDA)</dd></div>
-        <div><dt>Variant</dt><dd>community-finetune</dd></div>
-      </dl>
-      <div class="release-notes"><b>Belangrijke kanttekening:</b> deze opstelling draait bewust géén origineel, maar een community-finetune die refusals verwijdert. De nieuwste abliteration-file (9dcfb4f) ligt dicht bij het origineel: KL 0,005 op de technische tekst, KL 0,014 op de antwoorden, 96,4% top-1 agreement. Het is een ander veiligheidsprofiel, niet een ander model.</div>
-      <div class="release-links">
-        <a href="https://github.com/RobertDingenouts/inkling-2-mini-rtx5090" target="_blank" rel="noopener"><span>GitHub showcase, met de gemeten cijfers</span><span class="arr">→</span></a>
-        <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener"><span>HF model card (thinkingmachines)</span><span class="arr">→</span></a>
-        <a href="https://github.com/satellitedown/inkling-2-mini-abliterated-ingine" target="_blank" rel="noopener"><span>ingine, satellitedown</span><span class="arr">→</span></a>
-        <a href="https://huggingface.co/satellitedown/Inkling-2-Mini-abliterated-ingine" target="_blank" rel="noopener"><span>abliterated model card (satellitedown)</span><span class="arr">→</span></a>
-      </div>
-    </aside>
-  </div>
-  <p class="release-foot rv">Bronnen: <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Thinking Machines Lab</a> (eigen blogpost) · <a href="https://news.ycombinator.com/item?id=50581260" target="_blank" rel="noopener">Hacker News</a> (nov 2026) · <a href="https://artificialanalysis.ai/articles/inkling-2-mini" target="_blank" rel="noopener">Artificial Analysis</a> (Intelligence Index 20) · <a href="https://dev.to/jamilxt/inkling-2-mini-explained-how-a-looped-transformer-gets-more-reasoning-out-of-a-20gb-model-14a6" target="_blank" rel="noopener">dev.to</a> (jamilxt, 2026-11-22).</p>
-</section>
-
-<!-- ══ MODELARK ══ -->
-<section id="vergelijk" class="wrap">
-  <span class="kicker rv">Lokaal vs frontier</span>
-  <h2 class="rv">Dezelfde opdracht, eigen computer</h2>
-  <p class="sub rv">Het AI Search-kanaal test frontiermodellen met vaste opdrachten. Ik draai diezelfde opdrachten hier op mijn eigen 5090, zestien maanden later, met de modellen van nu. Eén prompt per keer, zonder herhaal- of retry-trucjes. Per opdracht: de tijden en een eerlijk oordeel.</p>
-  <div class="vs rv">
-    <div class="vrow"><div>
-      <div class="vmeta">AI Search: GPT-5.2 · dec 2025 · 0:47 · Prompt: “Make a visual simulation of a beehive construction…”</div>
-      <h3>Beehive-simulatie</h3>
-      <p>Bij hem: één prompt, fraaie animatie. Hier: <b>23,8 min</b>, één prompt, zonder tussenkomst. 90 bijen met paden, waggle-dance, sliders voor koloniegrootte en grondstoffen, ±1100 cellen aan het einde.</p>
-      <div class="row"><span class="mini" data-open="media/film-beehive.mp4" data-type="film" data-label="Beehive: 23,8 min, 1 prompt, lokaal">Bekijk de film →</span></div>
-    </div><span class="vstat ok">Gelukt</span></div>
-    <div class="vrow"><div>
-      <div class="vmeta">AI Search: “no AI model could get this right so far” · dec 2025 · 7:00 · raytracing, twee metalen bollen boven een straat</div>
-      <h3>Raytraced bollen</h3>
-      <p>Twee pogingen, dezelfde prompt en hetzelfde model. In mijn harness: <b>37,1 min</b>, mislukt. De bollen bleven boven het panorama hangen. In een agent-loop met screencontrole: <b>16,4 min</b>, geslaagd. Stratreflecties in beide bollen, 15 sliders, 0 fouten. Kanttekening: HDR-panorama in plaats van 3D-straatmesh.</p>
-      <div class="row"><span class="mini" data-open="media/film-spheres.mp4" data-type="film" data-label="Metalen bollen boven de straat: raytracing, lokaal">Bekijk de film →</span></div>
-    </div><span class="vstat ok">Gelukt<br><small>na 1 mislukte poging</small></span></div>
-    <div class="vrow"><div>
-      <div class="vmeta">Eigen variant op de bollen-opdracht · nov 2026 · zelfde prompt, Rotterdam als straat</div>
-      <h3>Bollen op de Erasmusbrug</h3>
-      <p>Fysisch klopt alles (bollen op straat, contactschaduwen, HDR-reflexen), maar het panorama uit twee foto’s overtuigen niet: spiegeling verkeerd en het beeld loopt half weg. Uiteindelijk: van de site afgehaald. Hoort er ook bij.</p>
-    </div><span class="vstat fail">Mislukt</span></div>
-    <div class="vrow"><div>
-      <div class="vmeta">AI Search: GPT-5.4 · mrt 2026 en Fable 5.2 · nov 2026</div>
-      <h3>Wat nog te wachten staat</h3>
-      <p>Zeven opdrachten staan klaar, prompts woordelijk uitgeschreven: digital twin of Earth, piano-roll, mecha-platformer, explainer-video van 90 s, Chopin op een virtuele piano, CML-deepresearch en drie ideeën voor fabrieksvee.</p>
-      <div class="vlist"><span>Aarde-twin 3D</span><span>Piano-roll</span><span>Mecha-platformer</span><span>Explainer-video</span><span>Chopin-piano</span><span>CML-onderzoek</span><span>Fabrieksvee-ideeën</span></div>
-    </div><span class="vstat wait">Wachtrij</span></div>
-  </div>
-  <p class="vlesson rv">De grootste les tot nu toe: bij de bollen-opdracht kon het model het al, de eerste mislukking zat in de harness eromheen, niet in het model. Het verschil tussen een werkende agent en een falende zit in de lus van bouwen → screenshot → correctie, niet in het aantal parameters.</p>
-  <p class="mnote rv">Methoden, ruwe runs en meetingtabellen: <a href="https://github.com/RobertDingenouts/qwen38-flashnext-strata-rtx5090" target="_blank" rel="noopener">meetrepo op GitHub</a>.</p>
-</section>
-<section id="modelpark" class="wrap">
-  <div class="sec-head">
-    <h2 class="rv">Het modelpark: <em>alles</em> draait lokaal</h2>
-    <p class="rv" data-d="1">Modellen die hier daadwerkelijk draaien, over zeven disciplines, op één RTX 5090. Geen abonnementen, elke waarde met de config erbij.</p>
-  </div>
-  <div class="mparks">
-    <article class="mcard rv" data-d="1"><h3>Taal · Qwen3.8-Flash-Next 177B</h3>
-      <ul><li>UD-IQ3_XXS Unsloth Dynamic v3.1 + DFlash2 · Strata: 261 t/s gemeten op 262K context</li><li>IQ3_S GSQ-RCO · Strata: sprinter, ook als coder-variant</li><li>Abliterated en LITE-variants · Strata: houden ±10,5 GB VRAM vrij voor beeld of muziek</li><li>Getest en eerder gedraaid: GGUF op llama.cpp (MTP), NVFP4 op NInfer, ExLlamaV3 op TabbyAPI</li></ul>
-      <p class="mnote">125B + 51B PLE in één MoE, altijd op volle 262K context met KV Q8 · gemeten: 261 t/s bij 262K, 342 t/s bij 8K (november, meetrepo)</p></article>
-    <article class="mcard rv" data-d="2"><h3>Taal · 27B en 35B-A3B</h3>
-      <ul><li>Qwen3.8-27B · NInfer NVFP4 (Blackwell W4A4): de dagelijkse chat-backend op 240K</li><li>Qwen3.8-27B · llama.cpp GGUF: de kwaliteitslat die NInfer na een eigen meetronde heeft ingelopen</li><li>Qwen3.6-35B-A3B · NInfer + DFlash: lichtste MoE, 96K tot 262K, laat ruimte voor image-gen</li></ul>
-      <p class="mnote">NInfer is hier na een eigen meetrond als productie-engine voor de 27B geaccepteerd, niet op claims van derden</p></article>
-    <article class="mcard rv" data-d="3"><h3>Taal · Inkling-2-Mini</h3>
-      <ul><li>ingine-engine (custom CUDA, DSpark spec-decode): 408 t/s chat, 754 t/s agent, gemeten</li><li>Strata-engine SQ-20: bit-exact verliesvrij, farm-curve 276 / 367 / 495 / 606 t/s bij 4, 8, 16 en 32 agenten</li><li>26,4B totaal, 3,4B actief per token door gelooide lagen, vision</li></ul>
-      <p class="mnote">Beide engines naast elkaar door dezelfde meet-suite gehaald; de setup en kanttekeningen staan in de release-sectie boven dit park</p></article>
-    <article class="mcard rv" data-d="2"><h3>Beeld</h3>
-      <ul><li>Qwen-Image 2.1: bf16, int8 en NVFP4</li><li>MOSS-Image SFT + 8-staps turbo-LoRA</li></ul>
-      <p class="mnote">Draait in ComfyUI en Wan2GP</p></article>
-    <article class="mcard rv" data-d="3"><h3>Video</h3>
-      <ul><li>MiniMax H3: tekst, beeld en referentie naar video, 4–8 stappen</li><li>Wan 2.2, via Wan2GP</li></ul>
-      <p class="mnote">Van prompt tot clip op eigen machine. Films op deze site zijn zo gemaakt.</p></article>
-    <article class="mcard rv" data-d="4"><h3>Stem · TTS</h3>
-      <ul><li>VibeVoice-7B: lange dialoog, natuurlijk</li><li>IndexTTS 2.5: kloonstem en vertelling</li><li>Audio8-TTS Realistic-Air</li></ul>
-      <p class="mnote">Voor voiceovers, video's en agent-gesprekken. Het mini-model van 22,5 MB met eigen meetwaarden: <a href="/tts/">robaslab.nl/tts</a></p></article>
-    <article class="mcard rv" data-d="5"><h3>Spraak → tekst · STT</h3>
-      <ul><li>faster-whisper large-v3</li><li>wav2vec2 XLSR: speciaal Nederlands</li><li>Parakeet: snelle transcriptie</li><li>MossFormer2: ruis weg vóór het transcribeert</li></ul>
-      <p class="mnote">Voor clubnotulen, interviews en ondertiteling</p></article>
-    <article class="mcard rv" data-d="6"><h3>Muziek</h3>
-      <ul><li>YuE2-3B: complete nummers</li><li>ACE-Step 1.5 + ACE Music v1 Flash: nummers met zang</li><li>MERT + SheetSage2: analyse en partituren</li></ul>
-      <p class="mnote">Alle muziek op deze site is hiermee zelf geproduceerd</p></article>
-    <article class="mcard rv" data-d="7"><h3>Beslissen &amp; meten</h3>
-      <ul><li>Strata + DFlash2: eigen engine, 261 t/s gemeten</li><li>Clef-Flash 9B: getest in de decision-ladder</li><li>Kev-4B: getest, afgevallen, eerlijk rapport</li><li>Embeddings + rerankers: eigen zoekmachine-basis</li></ul>
-      <p class="mnote">Alles gekozen op gemeten data, niet op hypes</p></article>
-  </div>
-</section>
-
-
-<!-- ══ OVER ══ -->
-<section id="over" class="wrap">
-  <div class="sec-head"><h2 class="rv">Over Robert</h2></div>
-  <div class="over">
-    <div class="prose rv">
-      <p><b>Robert Dingenouts</b>: timmerman. Alles wat ik over AI en code weet, heb ik mezelf aangeleerd door het te bouwen, en dat gold ook voor hout en cijfers.</p>
-      <p>Robas Lab is de hoek waar ik dat vastleg: één computer met een RTX 5090, en modellen die ik zelf heb gezet. Geen cloud-abonnement, gebouwd, gemeten en gefilmd thuis.</p>
-      <p>Wil je het bredere plaatje zien? Achter dit merk staan AISurprise.nl en jaren praktijk met Judoclub Michigami, de club waar ook de rode stip vandaan komt.</p>
-      <div class="timeline" style="margin-top:26px">
-        <div class="tl"><h4>Havo → accountancy</h4><span>Daarna bewust voor theoretisch werk gekozen.</span></div>
-        <div class="tl"><h4>15–20 jaar timmerman</h4><span>Praktisch vakmanschap, veel zelf aangeleerd, altijd doorleren.</span></div>
-        <div class="tl"><h4>Bouwen met lokale AI</h4><span>In mijn vrije tijd: lokale LLM's en inference-engines (Strata, DFlash2) op gewone PC-hardware.</span></div>
-        <div class="tl"><h4>Producten</h4><span>Ledensysteem Judoclub Michigami, 100-HTML-showcase, AI-Search-replica's, eigen muziek: te zien op deze site.</span></div>
-      </div>
-    </div>
-    <div class="principles">
-      <div class="pr rv"><b>Meten ≠ geloven</b><span>Elk snelheidscijfer komt uit gemeten runs, met context en config erbij. Eén sample is voorlopig, drie is een patroon.</span></div>
-      <div class="pr rv" data-d="1"><b>Lokaal eerst</b><span>Waar het kan, draait het thuis: geen data weg, geen maandelijkse API-rekening, geen verrassingen.</span></div>
-      <div class="pr rv" data-d="2"><b>Maximaal wat kan</b><span>Altijd de grootste context en de beste kwaliteit die haalbaar is. 262K en KV Q8 zijn standaard, niet optioneel.</span></div>
-      <div class="pr rv" data-d="3"><b>Uitleg zonder rook</b><span>Techniek leg ik uit alsof je het volgend weekend zelf wilt nadoen. Cijfers ernaast.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ CONTACT ══ -->
+<!-- ══ CONTACT: ÉÉN REGEL ══ -->
 <section id="contact" class="wrap">
-  <div class="contact rv">
-    <div class="lbl">Interesse? Eén mail volstaat</div>
-    <a class="mail" href="mailto:robaslab@gmail.com">robaslab@gmail.com</a>
-    <p class="lead" style="max-width:560px;margin:0 auto">Vraag, demo of gewoon nieuwsgierig: ik reageer persoonlijk.</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn gold" href="mailto:robaslab@gmail.com">Mail starten</a>
-      <button class="btn ghost" data-copy="robaslab@gmail.com">E-mail kopiëren</button>
-    </div>
-    <div class="socials">
-      <a href="https://github.com/RobertDingenouts" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://x.com/Aireport_nl" target="_blank" rel="noopener">Volg op X ↗</a>
-      <a href="https://www.youtube.com/@RobasLab" target="_blank" rel="noopener">YouTube ↗</a>
-    </div>
-  </div>
+  <div class="cline rv"><span>Vragen of een demo? </span><a href="mailto:robaslab@gmail.com">robaslab@gmail.com</a> <span>· <a href="https://github.com/RobertDingenouts" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@RobasLab" target="_blank" rel="noopener">YouTube</a></span></div>
 </section>
 
 <footer><div class="wrap foot">
-  <span>© <span id="yy"></span> Robas Lab · Robert Dingenouts · <a href="mailto:robaslab@gmail.com">robaslab@gmail.com</a></span>
-  <span>gebouwd en gehost met 1× RTX 5090: <a href="https://aisurprise.nl" target="_blank" rel="noopener">aisurprise.nl</a> · <a href="https://judoclubmichigami.nl" target="_blank" rel="noopener">judoclubmichigami.nl</a></span>
+  <span>© <span id="yy"></span> Robas Lab · Robert Dingenouts</span>
+  <span>gebouwd op 1× RTX 5090 · <a href="https://aisurprise.nl" target="_blank" rel="noopener">aisurprise.nl</a> · <a href="https://judoclubmichigami.nl" target="_blank" rel="noopener">judoclubmichigami.nl</a></span>
 </div></footer>
 
-<!-- ══ LIGHTBOX + TOAST ══ -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Mediakijker" aria-hidden="true"><figure class="frame"><figcaption></figcaption><button class="x" aria-label="Sluiten">✕</button></figure></div>
 <div id="toast"></div>
-<script src="assets/app.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/tts/player.js" defer></script>
+<script type="module" src="/tts/app.mjs"></script>
+<script type="module" src="/tts/oort.js"></script>
+<script type="module" src="/assets/loop.js"></script>
 </body>
 </html>

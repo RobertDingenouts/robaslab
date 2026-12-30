@@ -21,6 +21,10 @@ function livePlayer(context, changed = () => {}) {
     sources.clear();
   }
 
+  const tap = context.createAnalyser();
+  tap.fftSize = 256;
+  tap.connect(context.destination);
+  window.__tap = tap;
   return {
     get playing() { return !muted && (open || sources.size > 0); },
 
@@ -39,7 +43,7 @@ function livePlayer(context, changed = () => {}) {
       buffer.getChannelData(0).set(samples);
       const source = context.createBufferSource();
       source.buffer = buffer;
-      source.connect(context.destination);
+      source.connect(tap);
       source.onended = () => { sources.delete(source); changed(); };
       const when = Math.max(next, context.currentTime + LEAD);
       source.start(when);

@@ -66,6 +66,7 @@ async function start() {
       $('oort-btn').textContent = 'Dikteer';
       $('oort-btn').classList.remove('live');
       if (rec) { rec.stream?.getTracks().forEach(t => t.stop()); rec.node.disconnect(); rec.bron.disconnect(); rec.ctx.close(); rec = null; }
+      M.rec = false;
       if (plaat()) $('play').click();
       status('');
       setTimeout(() => { if (!rec) $('oort-live').hidden = true; }, 2200);
@@ -98,9 +99,15 @@ async function dikteer() {
   });
   const bron = ctx.createMediaStreamSource(stream);
   const node = new AudioWorkletNode(ctx, 'p');
-  node.port.onmessage = ev => w.postMessage({ type: 'audio', x: ev.data }, [ev.data.buffer]);
+  node.port.onmessage = ev => {
+    const x = ev.data;
+    let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i];
+    M.level = Math.sqrt(s / x.length);
+    w.postMessage({ type: 'audio', x }, [x.buffer]);
+  };
   bron.connect(node);
   rec = { ctx, node, bron, stream };
+  M.rec = true;
   w.postMessage({ type: 'start', lang: 'nl' });
   $('oort-btn').textContent = 'Klaar';
   $('oort-btn').classList.add('live');
