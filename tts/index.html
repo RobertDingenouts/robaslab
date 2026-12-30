@@ -40,8 +40,8 @@
 <!-- ══ LIVE DEMO ══ -->
 <section id="live" class="wrap">
   <div class="sec-head">
-    <h2 class="rv">Live: <em>typ en luister, het model blijft in je browser.</em></h2>
-    <p class="rv" data-d="1">Er gaat niets naar een server: je tekst wordt uitgesproken door het 22,5 MB grote model op je eigen apparaat. Bij het eerste bezoek laadt 35,2 MB mee: 22,5 MB model, 11,3 MB rekengereedschap en 1,4 MB uitspraakwoordenboek. Daarna doet je eigen apparaat het werk, offline. Gemeten in deze browser: 5,1 seconde spraak in 0,19 seconde rekenen; twee metingen lagen op 21 tot 26x realtime op één CPU-thread. Het model praat met de Nederlandse stem Alex. De tweede eigen stem die ik probeerde is niet begrijpelijk geworden; de meetwaarden daarvan staan bij het mislukte experiment.</p>
+    <h2 class="rv">Live: <em>typ of praat en luister, het model blijft in je browser.</em></h2>
+    <p class="rv" data-d="1">Er gaat niets naar een server: je tekst wordt uitgesproken door het 22,5 MB grote model op je eigen apparaat. Bij het eerste bezoek laadt 35,2 MB mee: 22,5 MB model, 11,3 MB rekengereedschap en 1,4 MB uitspraakwoordenboek. Daarna doet je eigen apparaat het werk, offline. Wil je praten in plaats van typen, dan haalt de microfoonknop nog 39,5 MB aan oort op, en pas op het moment dat je hem indrukt. Ook dat blijft op je eigen apparaat: er luistert geen server mee. Gemeten in deze browser: 5,1 seconde spraak in 0,19 seconde rekenen; twee metingen lagen op 21 tot 26x realtime op één CPU-thread. Het model praat met de Nederlandse stem Alex. De tweede eigen stem die ik probeerde is niet begrijpelijk geworden; de meetwaarden daarvan staan bij het mislukte experiment.</p>
   </div>
   <div class="tdemo rv" data-d="2">
     <div class="texrow">
@@ -59,14 +59,18 @@
       <button id="play" class="btn gold" disabled>Voorlezen</button>
       <button id="stop" class="btn ghost" disabled>Stop</button>
       <button id="save" class="btn ghost" disabled>WAV opslaan</button>
+      <button id="oort-btn" class="btn ghost">Dikteer</button>
+      <label class="btn ghost" for="oort-file" style="cursor:pointer">Bestand</label><input id="oort-file" type="file" accept="audio/*,video/*" hidden>
       <span id="loading" class="tload" role="status">Model laden in je browser <span id="spinner" aria-hidden="true">/</span></span>
     </div>
     <p id="error" class="terr" role="alert" hidden></p>
+    <div id="oort-live" class="oort-live" role="status" aria-live="polite" hidden></div>
     <details class="tphones-wrap">
       <summary>Zie de klanken die het model krijgt</summary>
       <pre id="phones" class="tphones"></pre>
     </details>
     <p class="mnote">De speelcode komt uit <a href="https://github.com/n4ze3m/tiny-voca" target="_blank" rel="noopener">tiny-voca</a> (Apache-2.0), het uitspraakwoordenboek is <a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noopener">eSpeak NG</a> (GPL-3.0) naar WebAssembly gecompileerd. De licentieteksten en de eSpeak-bron staan naast de bundle, de modelgewichten zijn van deze machine. De browserketen is nagerekend met de verificatiestap van het recept: de WASM-klanken zijn identiek aan die van de desktop-eSpeak (zes testteksten, klank-id's en klemtoon), en het ONNX-model wijkt 0,02 tot 0,09 procent af van PyTorch. Het modelbestand op deze pagina is byte voor byte identiek aan de export van het 20.000-stappenmodel dat nu op deze machine staat, gecontroleerd op 28 november 2026.</p>
+    <p class="mnote">Het luisterstukje komt van <a href="https://github.com/TelegramMessenger/tinyasr" target="_blank" rel="noopener">TinyASR</a> van Telegram (Apache-2.0), gedraaid in WebAssembly op één CPU-thread. Gemeten in deze browser op 30 december 2026: 90 seconden Nederlandse spraak horen in 7,5 seconde (11,9x realtime), en daarna 47,6 seconde voorlezen in 1,64 seconde. Op FLEURS-NL staat dit oort op 12,3 procent woordfout, tegen 4,6 procent voor onze vaste transcriptie-engine. Gewoon om mee te praten dus, niet om een hele vergadering uit te werken.</p>
   </div>
 </section>
 
@@ -202,5 +206,6 @@
 <script src="/assets/tts.js" defer></script>
 <script src="player.js" defer></script>
 <script type="module" src="app.mjs"></script>
+<script type="module" src="oort.js"></script>
 </body>
 </html>
