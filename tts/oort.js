@@ -31,7 +31,7 @@ async function start() {
   const [wasm, vad, gz] = await Promise.all([
     fetch('/tts/assets/tinyasr.wasm').then(r => r.arrayBuffer()),
     fetch('/tts/assets/vad.onnx').then(r => r.arrayBuffer()),
-    fetch('/tts/assets/nl.tzf.gz').then(r => r.arrayBuffer()),
+    fetch('/tts/assets/nl.tzf.bin').then(r => r.arrayBuffer()),
   ]);
   M.download_ms = Math.round(performance.now() - t0);
   M.download_MB = +((wasm.byteLength + vad.byteLength + gz.byteLength) / 1048576).toFixed(1);
