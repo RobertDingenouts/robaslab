@@ -49,9 +49,17 @@
     <p class="lead rv" data-d="2">Microfoon in, stem uit. Beide modellen draaien in je eigen browser. Geen server, geen account, geen wachtrij. Klik en het werkt nu.</p>
   </div>
 
+  <div class="ticker rv" data-d="3" aria-hidden="true"><div class="tk">
+    <span class="live"><i></i>LIVE</span><span>KIEBEL · 1× RTX 5090 32GB</span><span>Qwen3.8-Flash-Next UD-IQ3_XXS + DFlash2</span><span>262K · KV Q8 · 261 t/s</span><span>tiny-voca NL · oort NL · alles in de browser</span>
+    <span class="live"><i></i>LIVE</span><span>KIEBEL · 1× RTX 5090 32GB</span><span>Qwen3.8-Flash-Next UD-IQ3_XXS + DFlash2</span><span>262K · KV Q8 · 261 t/s</span><span>tiny-voca NL · oort NL · alles in de browser</span>
+  </div></div>
+
   <div class="cockpit rv" data-d="3">
     <div class="reactor">
-      <div class="orb" id="orb" aria-hidden="true"><span id="state">KLAAR</span></div>
+      <div class="core">
+        <canvas id="core" width="240" height="240" aria-hidden="true"></canvas>
+        <span id="state">KLAAR</span>
+      </div>
       <div class="eqbars" id="eq" aria-hidden="true"></div>
       <div class="rlabel"><span>IN</span><span>UIT</span></div>
       <div class="term"><div class="tbar"><i style="background:#f66"></i><i style="background:#fb5"></i><i style="background:#7bd88f"></i><span>robas@kiebel:~/lab</span></div><pre id="tlog" aria-hidden="true"></pre></div>
@@ -79,7 +87,7 @@
       <p id="error" class="terr" role="alert" hidden></p>
       <div id="oort-live" class="oort-live" role="status" aria-live="polite" hidden></div>
       <details class="phones"><summary>Klankstroom van het model</summary><pre id="phones"></pre></details>
-      <p class="cline">Eerst horen, dan pas spreken: het oort (39,5 MB) komt pas op als je op Dikteer of Bestand drukt. De stem (35,2 MB) laadt nu al. Beide blijven lokaal.</p>
+      <p class="cline">Het oort (39,5 MB) laadt pas bij Dikteer of Bestand; de stem (35,2 MB) nu al. Alles blijft lokaal.</p>
     </div>
   </div>
 
@@ -121,6 +129,7 @@
 <div id="toast"></div>
 <script src="/assets/app.js"></script>
 <script src="/tts/player.js" defer></script>
+<script src="/assets/core.js" defer></script>
 <script type="module" src="/tts/app.mjs"></script>
 <script type="module" src="/tts/oort.js"></script>
 <script type="module" src="/assets/loop.js"></script>

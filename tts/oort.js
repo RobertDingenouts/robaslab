@@ -12,10 +12,17 @@ if(this.o.length>=640){const o=Float32Array.from(this.o);this.o=[];this.port.pos
 registerProcessor("p",P)`;
 
 const M = window.__oort = {};
-let w = null, rec = null, klaar = false, laden = false;
+let w = null, rec = null, klaar = false, laden = false, laadp = null;
 let definitief = [], open = [], tail = [];
 
-const status = t => { const s = $('oort-live'); if (!s) return; s.dataset.status = t; s.hidden = !definitief.length && !t && !rec; };
+// Statusteksten staan echt in het paneel: een data-attribuut alleen is onzichtbaar.
+const status = (t, kind = 'info') => {
+  const s = $('oort-live'); if (!s) return;
+  s.dataset.status = t;
+  s.className = 'oort-live' + (kind === 'fout' ? ' fout' : '');
+  s.hidden = !definitief.length && !t && !rec;
+  if (t && !definitief.length && !rec) s.innerHTML = `<span class="${kind === 'fout' ? 'fout' : 'dim'}">${t}</span>`;
+};
 const plaat = () => [...definitief, ...open].map(s => s.text).join(' ').replace(/\s+([,.:;!?])/g, '$1').trim();
 function toon() {
   const s = $('oort-live');
@@ -24,7 +31,7 @@ function toon() {
   s.innerHTML = live || `<span class="dim">Luisteren…</span>`;
   $('text').value = plaat();
 }
-async function start() {
+async function laad() {
   if (laden) return;
   laden = true;
   const t0 = performance.now();
@@ -60,6 +67,7 @@ async function start() {
     } else if (data.type === 'stopped' || data.type === 'filedone') {
       if (data.type === 'filedone') {
         M.decode_ms = data.ms; M.audio_s = data.audio_s;
+        M.runs = (M.runs || 0) + 1;
         M.rt = +(data.audio_s / (data.ms / 1000)).toFixed(1);
       }
       $('text').value = plaat();
@@ -81,6 +89,13 @@ async function start() {
   return new Promise(res => { if (klaar) res(); else M.__wacht = res; });
 }
 
+// Een lopende laadpoging delen: anders starts een tweede klik op het model zonder worker.
+function start() {
+  if (klaar) return Promise.resolve();
+  if (!laadp) laadp = laad();
+  return laadp;
+}
+
 async function dikteer() {
   if (rec) {
     w.postMessage({ type: 'stop' });
@@ -88,9 +103,15 @@ async function dikteer() {
     $('oort-btn').classList.remove('live');
     return;
   }
-  $('oort-btn').disabled = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status('De microfoon werkt alleen via https. Open https://robaslab.nl/ of gebruik hier de knop Bestand.', 'fout');
+    return;
+  }
+  const knop = $('oort-btn');
+  knop.disabled = true;
   status('Taalpakket ophalen (39,5 MB, één keer)…');
   await start();
+  knop.textContent = 'Microfoon…';
   const ctx = new AudioContext();
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([PROC], { type: 'text/javascript' })));
@@ -131,7 +152,14 @@ async function naarPcm(bestand) {
 
 $('oort-btn').onclick = () => dikteer().catch(e => {
   M.fout = String(e && e.stack || e);
-  status('⚠ ' + (e.message || e) + (window.isSecureContext ? '' : ' (microfoon vraagt om https)'));
+  const naam = e && e.name;
+  const tekst = naam === 'NotAllowedError'
+    ? 'Microfoon niet toegestaan. Sta de microfoon toe via het slotje in de adresbalk en klik opnieuw op Dikteer.'
+    : naam === 'NotFoundError'
+      ? 'Geen microfoon gevonden in deze browser. Gebruik de knop Bestand.'
+      : (e.message || e) + (window.isSecureContext ? '' : ' · de microfoon vraagt https');
+  status('⚠ ' + tekst, 'fout');
+  $('oort-btn').textContent = 'Dikteer';
   $('oort-btn').disabled = false;
 });
 $('oort-file').onchange = async e => {

@@ -33,6 +33,9 @@ function frame() {
   const mic = !!window.__oort?.rec;
   const spk = lv > 0.02 && !mic;
   orb?.classList.toggle('live', mic);
+  const cockpit = document.querySelector('.cockpit');
+  cockpit?.classList.toggle('live-mic', mic);
+  cockpit?.classList.toggle('live-tts', spk);
   if (state) state.textContent = mic ? 'LUISTEREN' : spk ? 'SPREKEN' : 'KLAAR';
   requestAnimationFrame(frame);
 }

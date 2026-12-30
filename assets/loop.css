@@ -117,3 +117,58 @@ button.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none}
   .orb::before,.orb::after{animation:none}
   .cell,.tile{transition:none}
 }
+
+.oort-live.fout{border-color:#e4342e;color:#f0554f}
+.oort-live.fout .fout{color:#f0554f}
+
+/* ══ Futuristisch HUD-laag ══ */
+.ticker{position:relative;overflow:hidden;margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(217,164,65,.05),rgba(228,52,46,.04));}
+.tk{display:flex;gap:34px;white-space:nowrap;width:max-content;padding:8px 0;
+  animation:tk 46s linear infinite;font:500 .72rem/1.4 "Space Grotesk",sans-serif;letter-spacing:.1em;color:var(--dim)}
+.tk span{display:inline-flex;align-items:center;gap:7px}
+.tk .live{color:var(--acc)}
+.tk .live i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.6s ease-in-out infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:.25}}
+
+.core{position:relative;width:240px;max-width:100%;aspect-ratio:1/1;display:grid;place-items:center}
+#core{width:100%;height:100%;display:block}
+.core #state{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+  font:600 .68rem/1 "Space Grotesk",sans-serif;letter-spacing:.22em;color:var(--acc2);
+  text-shadow:0 0 16px rgba(217,164,65,.8);white-space:nowrap}
+.cockpit::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:22px;
+  background:linear-gradient(115deg,transparent 42%,rgba(217,164,65,.10) 50%,transparent 58%);
+  background-size:280% 280%;animation:sweep 11s linear infinite;mix-blend-mode:screen}
+.cockpit.live-mic{box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 0 1px rgba(228,52,46,.5),0 0 60px rgba(228,52,46,.18)}
+.cockpit.live-tts{box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 0 1px rgba(217,164,65,.45),0 0 60px rgba(217,164,65,.16)}
+@keyframes sweep{0%{background-position:120% 0}100%{background-position:-40% 0}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay}
+@media (prefers-reduced-motion:reduce){
+  .tk{animation:none}
+  .cockpit::after{animation:none}
+}
+
+/* ══ Kompakte hero: de hele cockpit binnen het eerste scherm ══ */
+.demo{padding-top:76px}
+.dhead h1{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:10px 0}
+.dhead .lead{max-width:980px;font-size:.98rem}
+.ticker{margin:16px 0 10px}
+.tk{font-size:.78rem;color:#c3cbd8}
+.cockpit{margin-top:14px}
+.reactor{gap:10px;padding:18px 20px 14px}
+.core{width:190px}
+.eqbars{height:64px}
+.term pre{min-height:0;max-height:118px;overflow:auto}
+.cells{margin-top:12px}
+.cell{padding:13px 16px}
+.cell b{font-size:1.45rem}
+@media (max-width:640px){
+  .demo{padding-top:126px}
+  .core{width:220px}
+}
+.demo{padding-top:64px}
+.cells{margin-top:8px}
+.cell{padding:12px 15px}

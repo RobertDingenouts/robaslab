@@ -125,3 +125,6 @@ button.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none}
   .thero{padding-top:calc(var(--hh) + 8px)}
   .waveband{height:52px}
 }
+
+.oort-live.fout{border-color:#e4342e;color:#f0554f}
+.oort-live.fout .fout{color:#f0554f}
