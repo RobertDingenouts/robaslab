@@ -58,7 +58,12 @@ async function laad() {
       return;
     } else if (data.type === 'events') {
       for (const e of data.ev) {
-        if (e.type === 'commit' || e.type === 'replace') { definitief = e.words; open = []; }
+        if (e.type === 'commit') { definitief.push(...e.words); open = []; }
+        else if (e.type === 'replace') {
+          if (definitief.length) definitief.splice(definitief.length - 1, 1, ...e.words);
+          else definitief.push(...e.words);
+          open = [];
+        }
         else if (e.type === 'partial') { open = e.open || []; tail = e.tail || []; }
       }
       toon();
@@ -70,6 +75,7 @@ async function laad() {
         M.runs = (M.runs || 0) + 1;
         M.rt = +(data.audio_s / (data.ms / 1000)).toFixed(1);
       }
+      if (open.length) { definitief.push(...open); open = []; tail = []; }
       $('text').value = plaat();
       $('oort-btn').textContent = 'Dikteer';
       $('oort-btn').classList.remove('live');
